@@ -34,7 +34,7 @@ For me, this part is the point. The parity I was after is not feature parity on 
 
 ## The four frameworks
 
-**[KilatGo](https://haslab-dev.github.io/KilatGo/)** targets parity with Go Fiber v3, but with zero third-party dependencies and a custom zero-alloc HTTP/1.1 engine. Install: `go get github.com/Haslab-dev/KilatGo@v0.1.2`.
+**[KilatGo](https://haslab-dev.github.io/KilatGo/)** targets parity with Go Fiber v3, but with zero third-party dependencies and a custom zero-alloc HTTP/1.1 engine. Install: `go get github.com/Haslab-dev/KilatGo@v0.6.0`.
 
 **[KilatRS](https://haslab-dev.github.io/KilatRs/)** targets Axum 0.8 parity on hyper 1.13 and tokio 1.54, with typed extractors such as `Path`, `Query`, `Json`, and `State`. Install: `cargo add kilatrs`.
 
@@ -42,9 +42,11 @@ For me, this part is the point. The parity I was after is not feature parity on 
 
 **[KilatPy](https://haslab-dev.github.io/KilatPy/)** targets FastAPI parity, plus an AI-native layer on Granian RSGI (Rust), orjson, and Pydantic v2. Install: `uv add kilatpy` or `pip install kilatpy`.
 
+*Update, December 17, 2026: a day after launch, all four had already jumped versions — KilatGo v0.6.0, KilatRS 0.6.0, KilatJS 0.7.0, and KilatPy 0.6.0, all published on December 16 to their respective registries. The install commands above get those latest versions.*
+
 ## The benchmark numbers, with their methodology
 
-The numbers below are my own measurements using `wrk` on an Apple M3, averaged across the scenarios I ran in each ecosystem. This is not an independent benchmark, and results will differ on other machines, loads, and route shapes. I am publishing them so the performance claims can be checked, not just believed.
+The numbers below are my own measurements using `wrk` on an Apple M3, averaged across the scenarios I ran in each ecosystem, on the launch build from December 15, 2026 — so they are not 0.6/0.7 numbers, which I have not re-measured yet. This is not an independent benchmark, and results will differ on other machines, loads, and route shapes. I am publishing them so the performance claims can be checked, not just believed.
 
 KilatGo averaged 135,962 req/s, about 99.1% of Go Fiber's 137,194 req/s, and was faster than Fiber on the `GET /json` and `GET /id/:id` scenarios. KilatJS averaged 107,781 req/s on Bun 1.4.4, ahead of Elysia (106,804) and Hono (102,875), with a bundle 16.6 KiB gzip smaller than Hono's on a real Cloudflare Worker app. KilatRS averaged 106,915 req/s, slightly ahead of Axum 0.8.9 at 106,021 req/s. KilatPy averaged 66,643 req/s, about 2.65× FastAPI's 25,145 req/s.
 
